@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crystal Consultants — Environmental Consultancy</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+<style>
+  :root {
+    --emerald: #0d5c3a;
+    --emerald-light: #1a7a4e;
+    --emerald-dark: #073d27;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #f7f4ee;
+    --stone: #e8e2d6;
+    --charcoal: #1c1c1c;
+    --mid: #4a4a4a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--charcoal); overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    padding: 1.2rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.4s ease;
+    background: transparent;
+  }
+  nav.scrolled {
+    background: rgba(7,61,39,0.97);
+    backdrop-filter: blur(12px);
+    padding: 0.8rem 4rem;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.2);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 700;
+    color: white; letter-spacing: 0.05em; text-decoration: none;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .nav-logo .diamond {
+    width: 10px; height: 10px; background: var(--gold);
+    transform: rotate(45deg); display: inline-block;
+  }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.85); text-decoration: none;
+    font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+    position: relative; transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1.5px; background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-links a:hover::after { width: 100%; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: white; transition: 0.3s; }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 50%, #1a5c3a 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(201,168,76,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(201,168,76,0.06) 0%, transparent 40%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(var(--gold) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 4rem; padding-top: 6rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 100px; padding: 0.4rem 1rem;
+    color: var(--gold-light); font-size: 0.78rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 1.5rem; opacity: 0;
+  }
+  .hero-badge .dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 700; line-height: 1.05;
+    color: white; margin-bottom: 1.5rem; opacity: 0;
+  }
+  .hero-title span { color: var(--gold-light); font-style: italic; }
+  .hero-subtitle {
+    color: rgba(255,255,255,0.7); font-size: 1.05rem;
+    line-height: 1.7; margin-bottom: 2.5rem; opacity: 0;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; }
+  .btn-primary {
+    background: var(--gold); color: var(--emerald-dark);
+    padding: 0.9rem 2rem; border-radius: 4px;
+    font-weight: 600; font-size: 0.9rem; letter-spacing: 0.05em;
+    text-decoration: none; transition: all 0.3s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+  .btn-outline {
+    background: transparent; color: white;
+    padding: 0.9rem 2rem; border-radius: 4px;
+    font-weight: 500; font-size: 0.9rem; letter-spacing: 0.05em;
+    text-decoration: none; transition: all 0.3s;
+    border: 1.5px solid rgba(255,255,255,0.3); cursor: pointer;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); transform: translateY(-2px); }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; opacity: 0;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 1.8rem 1.2rem;
+    text-align: center; transition: all 0.3s;
+    backdrop-filter: blur(10px);
+  }
+  .stat-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 700;
+    color: var(--gold-light); line-height: 1;
+  }
+  .stat-label { color: rgba(255,255,255,0.65); font-size: 0.8rem; margin-top: 0.4rem; letter-spacing: 0.05em; }
+  .floating-cert {
+    position: absolute; bottom: -1.5rem; left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 8px; padding: 0.8rem 1.5rem;
+    color: var(--gold-light); font-size: 0.8rem;
+    backdrop-filter: blur(10px); white-space: nowrap;
+    display: flex; gap: 1.5rem;
+  }
+  .cert-item { display: flex; align-items: center; gap: 0.4rem; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 4rem; max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    color: var(--emerald); font-size: 0.78rem;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    font-weight: 600; display: flex; align-items: center; gap: 0.6rem;
+    margin-bottom: 0.8rem;
+  }
+  .section-tag::before {
+    content: ''; width: 28px; height: 2px; background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700; line-height: 1.15; color: var(--charcoal);
+  }
+
+  /* ── ABOUT ── */
+  #about { max-width: 100%; padding: 0; }
+  .about-wrapper {
+    background: white;
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+  }
+  .about-visual {
+    background: linear-gradient(135deg, var(--emerald-dark), var(--emerald));
+    padding: 5rem 4rem;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .about-visual::before {
+    content: '';
+    position: absolute; top: -50%; right: -30%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(201,168,76,0.15), transparent 70%);
+    border-radius: 50%;
+  }
+  .about-visual-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; font-weight: 700;
+    color: rgba(255,255,255,0.06); line-height: 1;
+    position: absolute; bottom: 2rem; right: 2rem;
+    user-select: none;
+  }
+  .about-mission, .about-vision {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px; padding: 1.8rem;
+    margin-bottom: 1.2rem;
+  }
+  .about-mission h3, .about-vision h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; color: var(--gold-light);
+    margin-bottom: 0.8rem;
+  }
+  .about-mission p, .about-vision p {
+    color: rgba(255,255,255,0.75); font-size: 0.92rem; line-height: 1.7;
+  }
+  .about-content {
+    padding: 5rem 4rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .about-content p {
+    color: var(--mid); line-height: 1.8; margin-bottom: 1.5rem; font-size: 0.97rem;
+  }
+  .sectors-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 1rem;
+  }
+  .sector-item {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.8rem;
+    background: var(--cream); border-radius: 6px;
+    font-size: 0.82rem; color: var(--emerald-dark); font-weight: 500;
+    border: 1px solid var(--stone);
+    transition: all 0.3s;
+  }
+  .sector-item:hover { background: var(--emerald); color: white; border-color: var(--emerald); }
+  .sector-item i { color: var(--gold); font-size: 0.75rem; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--cream); }
+  .services-intro { max-width: 600px; margin-bottom: 3.5rem; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem;
+  }
+  .service-card {
+    background: white; border: 1px solid var(--stone);
+    border-radius: 12px; padding: 1.8rem;
+    transition: all 0.35s; position: relative; overflow: hidden;
+    cursor: default;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 0; height: 3px; background: var(--gold);
+    transition: width 0.35s;
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(13,92,58,0.12);
+    border-color: rgba(201,168,76,0.3);
+  }
+  .service-card:hover::after { width: 100%; }
+  .service-icon {
+    width: 48px; height: 48px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--emerald), var(--emerald-light));
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+    color: white; font-size: 1.2rem;
+  }
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 600;
+    color: var(--charcoal); margin-bottom: 0.5rem;
+  }
+  .service-card p { color: var(--mid); font-size: 0.83rem; line-height: 1.6; }
+  .view-all-wrap { text-align: center; margin-top: 2.5rem; }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--charcoal); max-width: 100%; padding: 6rem 4rem; }
+  .projects-inner { max-width: 1200px; margin: 0 auto; }
+  .projects-inner .section-tag { color: var(--gold-light); }
+  .projects-inner .section-tag::before { background: var(--gold); }
+  .projects-inner .section-title { color: white; }
+  .projects-marquee-wrap { overflow: hidden; margin-top: 3rem; }
+  .projects-marquee {
+    display: flex; gap: 1rem;
+    animation: marquee 40s linear infinite;
+    width: max-content;
+  }
+  .projects-marquee:hover { animation-play-state: paused; }
+  @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+  .project-pill {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 100px; padding: 0.7rem 1.4rem;
+    color: rgba(255,255,255,0.75); font-size: 0.83rem;
+    white-space: nowrap; transition: all 0.3s; cursor: default;
+    flex-shrink: 0;
+  }
+  .project-pill:hover {
+    background: var(--emerald); border-color: var(--emerald);
+    color: white;
+  }
+  .projects-grid-mini {
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem;
+    margin-top: 2.5rem;
+  }
+  .proj-count-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px; padding: 1.5rem;
+    text-align: center;
+  }
+  .proj-count-card .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; color: var(--gold-light); font-weight: 700;
+  }
+  .proj-count-card .lbl { color: rgba(255,255,255,0.5); font-size: 0.78rem; margin-top: 0.3rem; }
+
+  /* ── CLIENTS ── */
+  #clients { padding: 6rem 4rem; }
+  .clients-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.8rem; margin-top: 3rem;
+  }
+  .client-item {
+    background: white; border: 1px solid var(--stone);
+    border-radius: 8px; padding: 1rem 1.2rem;
+    font-size: 0.84rem; color: var(--mid);
+    transition: all 0.3s; display: flex; align-items: center; gap: 0.6rem;
+  }
+  .client-item::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+  }
+  .client-item:hover {
+    border-color: var(--emerald); color: var(--emerald);
+    transform: translateX(4px);
+  }
+  .clients-intro-text {
+    background: linear-gradient(135deg, var(--emerald-dark), var(--emerald));
+    color: white; border-radius: 16px; padding: 2.5rem 3rem;
+    margin-bottom: 3rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-style: italic; line-height: 1.5;
+  }
+
+  /* ── PARTNERS ── */
+  #partners { background: white; padding: 6rem 4rem; max-width: 100%; }
+  .partners-inner { max-width: 1200px; margin: 0 auto; }
+  .partners-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem;
+  }
+  .partner-card {
+    background: var(--cream); border: 1px solid var(--stone);
+    border-radius: 12px; padding: 2rem;
+    transition: all 0.3s;
+  }
+  .partner-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.08); transform: translateY(-3px); }
+  .partner-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; color: var(--emerald-dark);
+    margin-bottom: 1rem; padding-bottom: 0.8rem;
+    border-bottom: 1.5px solid var(--stone);
+  }
+  .partner-card ul { list-style: none; }
+  .partner-card ul li {
+    padding: 0.4rem 0; font-size: 0.84rem; color: var(--mid);
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    padding-left: 0.8rem; position: relative;
+  }
+  .partner-card ul li::before {
+    content: '›'; position: absolute; left: 0;
+    color: var(--gold); font-weight: 700;
+  }
+
+  /* ── TEAM / ABOUT DETAIL ── */
+  #about-detail { padding: 6rem 4rem; }
+  .team-header { margin-bottom: 3rem; }
+  .team-table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--stone); }
+  table { width: 100%; border-collapse: collapse; background: white; }
+  th {
+    background: var(--emerald); color: white;
+    padding: 1rem 1.2rem; text-align: left;
+    font-size: 0.85rem; letter-spacing: 0.05em; font-weight: 500;
+  }
+  td {
+    padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--stone);
+    font-size: 0.86rem; color: var(--mid); line-height: 1.5;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: var(--cream); }
+  tr:hover td { background: rgba(13,92,58,0.04); }
+  .advisor-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2.5rem; }
+  .advisor-card {
+    background: linear-gradient(135deg, var(--emerald-dark), var(--emerald));
+    border-radius: 10px; padding: 1.5rem;
+    color: white;
+  }
+  .advisor-card .role { font-size: 0.75rem; color: var(--gold-light); letter-spacing: 0.1em; text-transform: uppercase; }
+  .advisor-card .name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; margin-top: 0.3rem; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--charcoal); max-width: 100%; padding: 6rem 4rem; }
+  .contact-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .contact-inner .section-tag { color: var(--gold-light); }
+  .contact-inner .section-tag::before { background: var(--gold); }
+  .contact-inner .section-title { color: white; }
+  .contact-info { margin-top: 2.5rem; }
+  .contact-block { margin-bottom: 2rem; }
+  .contact-block h4 { color: var(--gold-light); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .contact-block p { color: rgba(255,255,255,0.7); font-size: 0.92rem; line-height: 1.6; }
+  .contact-block a { color: var(--gold-light); text-decoration: none; }
+  .contact-people { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .person-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; padding: 1.2rem;
+  }
+  .person-card .pname { color: white; font-weight: 500; font-size: 0.95rem; }
+  .person-card .prole { color: rgba(255,255,255,0.5); font-size: 0.8rem; margin-top: 0.2rem; }
+  .person-card .pphone { color: var(--gold-light); font-size: 0.9rem; margin-top: 0.4rem; }
+  .contact-form-side { padding-top: 1rem; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label { display: block; color: rgba(255,255,255,0.6); font-size: 0.8rem; letter-spacing: 0.06em; margin-bottom: 0.5rem; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15); border-radius: 6px;
+    padding: 0.85rem 1rem; color: white; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; outline: none; transition: all 0.3s;
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: var(--gold); background: rgba(255,255,255,0.1);
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-submit {
+    width: 100%; background: var(--gold); color: var(--emerald-dark);
+    padding: 1rem; border: none; border-radius: 6px;
+    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    font-size: 0.95rem; cursor: pointer; transition: all 0.3s;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--emerald-dark); color: rgba(255,255,255,0.5);
+    text-align: center; padding: 1.5rem 4rem;
+    font-size: 0.82rem; display: flex; justify-content: space-between; align-items: center;
+  }
+  footer a { color: var(--gold-light); text-decoration: none; }
+  .social-links { display: flex; gap: 0.8rem; }
+  .social-links a {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.7); font-size: 0.8rem;
+    transition: all 0.3s;
+  }
+  .social-links a:hover { background: var(--gold); color: var(--emerald-dark); transform: translateY(-2px); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── MOBILE NAV ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav.scrolled { padding: 0.8rem 1.5rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-content { grid-template-columns: 1fr; padding: 0 1.5rem; padding-top: 6rem; }
+    .hero-stats { grid-template-columns: 1fr 1fr 1fr; }
+    section { padding: 4rem 1.5rem; }
+    .services-grid, .partners-grid { grid-template-columns: 1fr; }
+    .about-wrapper { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .advisor-cards { grid-template-columns: 1fr; }
+    #projects, #clients, #partners, #contact, footer { padding: 4rem 1.5rem; }
+    footer { flex-direction: column; gap: 1rem; }
+    .projects-grid-mini { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .sectors-grid { grid-template-columns: 1fr; }
+    .clients-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* mobile nav panel */
+  .mobile-nav {
+    display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--emerald-dark); z-index: 2000;
+    flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    color: white; text-decoration: none; font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 600; transition: color 0.3s;
+  }
+  .mobile-nav a:hover { color: var(--gold-light); }
+  .mobile-close {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    color: white; font-size: 1.5rem; cursor: pointer; background: none; border: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="closeMobileNav()">✕</button>
+  <a href="#home" onclick="closeMobileNav()">Home</a>
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#services" onclick="closeMobileNav()">Services</a>
+  <a href="#partners" onclick="closeMobileNav()">Partners</a>
+  <a href="#projects" onclick="closeMobileNav()">Projects</a>
+  <a href="#clients" onclick="closeMobileNav()">Clients</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo"><span class="diamond"></span> Crystal Consultants</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#partners">Partners</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#clients">Clients</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" onclick="openMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-badge" id="heroBadge">
+        <span class="dot"></span>
+        ISO 9001:2008 &amp; QCI NABET Certified
+      </div>
+      <h1 class="hero-title" id="heroTitle">
+        Environmental<br><span>Consultancy</span><br>Excellence
+      </h1>
+      <p class="hero-subtitle" id="heroSub">
+        A decade of trusted environmental management, mining clearances, and sustainable development consultancy from Ranchi, Jharkhand.
+      </p>
+      <div class="hero-ctas" id="heroCtas">
+        <a href="#services" class="btn-primary">Explore Services</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-stats" id="heroStats">
+      <div class="stat-card">
+        <div class="stat-number">10+</div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">70+</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">55+</div>
+        <div class="stat-label">Esteemed Clients</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">5</div>
+        <div class="stat-label">Accredited Sectors</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">27+</div>
+        <div class="stat-label">Service Areas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">8</div>
+        <div class="stat-label">Expert FAEs</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about">
+  <div class="about-wrapper">
+    <div class="about-visual">
+      <div class="about-mission fade-up">
+        <h3>🎯 Our Mission</h3>
+        <p>To render consultancy services in environmental planning, preparation of EIA/EMP for Environment Clearance, environmental monitoring, and design of mining project infrastructure — serving the nation towards sustainable development for over a decade.</p>
+      </div>
+      <div class="about-vision fade-up">
+        <h3>🔭 Our Vision</h3>
+        <p>Driven by excellence, we will position ourselves as leaders in chosen service areas — continuously upgrading skills, strengthening infrastructure, and expanding our geographical presence across India.</p>
+      </div>
+      <div class="about-visual-text">CC</div>
+    </div>
+    <div class="about-content">
+      <div class="section-tag fade-up">Who We Are</div>
+      <h2 class="section-title fade-up">Welcome To<br>Crystal Consultants</h2>
+      <p class="fade-up" style="margin-top:1rem;">Founded in 2006 by dedicated, qualified, and result-oriented professionals, Crystal Consultants is a Partnership Firm situated in Ranchi. We are both QCI (NABET) Accredited and ISO Certified.</p>
+      <p class="fade-up">Our services don't end at obtaining Environmental Clearance — we maintain long-term professional relationships through operational and post-operational project management.</p>
+      <div class="section-tag fade-up" style="margin-top:1.5rem; margin-bottom:0.5rem;">Accredited Sectors</div>
+      <div class="sectors-grid fade-up">
+        <div class="sector-item"><i class="fas fa-mountain"></i> Mining of Minerals</div>
+        <div class="sector-item"><i class="fas fa-recycle"></i> CMSWMF</div>
+        <div class="sector-item"><i class="fas fa-road"></i> Highways</div>
+        <div class="sector-item"><i class="fas fa-industry"></i> CETPs</div>
+        <div class="sector-item"><i class="fas fa-building"></i> Building & Construction</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-tag fade-up">What We Do</div>
+  <h2 class="section-title fade-up">Comprehensive<br>Environmental Services</h2>
+  <div class="services-intro fade-up">
+    <p style="color:var(--mid);margin-top:0.8rem;line-height:1.7;">We offer end-to-end environmental consultancy across 27 specialised service areas, covering clearances, studies, plans, and regulatory liaison.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-leaf"></i></div>
+      <h3>Environmental Impact Assessment</h3>
+      <p>Preparation of project-specific EIA/EMP reports for Environment Clearance, including all baseline studies and modelling.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-certificate"></i></div>
+      <h3>Environmental Clearances</h3>
+      <p>EC applications, extensions, transfers, amendments, corrigendums, and compliance monitoring services.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-tree"></i></div>
+      <h3>Forest & Wildlife</h3>
+      <p>Forest Land Diversion Proposals (FCA 1980), Compensatory Afforestation, Plantation Schemes, and Wildlife Management Plans.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-hard-hat"></i></div>
+      <h3>Mining Plans</h3>
+      <p>Progressive Mine Closure Plans, Mining Plan preparation, and technical assistance for CTE & CTO consents.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-water"></i></div>
+      <h3>Water & Hydrology</h3>
+      <p>Hydrogeological studies with modelling, CGWA NOC, Watershed Management, Catchment Area Treatment Plans.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-users"></i></div>
+      <h3>Socio-Economic Studies</h3>
+      <p>Socio-Economic Studies, infrastructure planning including ETP & STP, and Techno-Legal Advisory services.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-seedling"></i></div>
+      <h3>Soil & Flora-Fauna</h3>
+      <p>Soil & Moisture Conservation Plans, Flora & Fauna Studies, Action Plans for Conservation of Biodiversity.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-chart-bar"></i></div>
+      <h3>Environmental Monitoring</h3>
+      <p>Regular environmental monitoring of projects, No Pollution Load Studies, and special regulatory compliance studies.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-file-alt"></i></div>
+      <h3>Government Liaison</h3>
+      <p>Procurement of various clearances and NOCs from government departments, Detail Project Reports (DPR).</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<div id="projects">
+  <div class="projects-inner">
+    <div class="section-tag fade-up">Our Work</div>
+    <h2 class="section-title fade-up">Projects Portfolio</h2>
+    <div class="projects-grid-mini fade-up">
+      <div class="proj-count-card"><div class="num">20+</div><div class="lbl">Coal & Mining</div></div>
+      <div class="proj-count-card"><div class="num">15+</div><div class="lbl">Real Estate</div></div>
+      <div class="proj-count-card"><div class="num">10+</div><div class="lbl">Infrastructure</div></div>
+      <div class="proj-count-card"><div class="num">10+</div><div class="lbl">HG Studies</div></div>
+    </div>
+    <div class="projects-marquee-wrap fade-up" style="margin-top:2.5rem;">
+      <div class="projects-marquee" id="marquee1">
+        <div class="project-pill">Sugia Open Cast Mine</div>
+        <div class="project-pill">Benti-Bagda Lime Stone</div>
+        <div class="project-pill">Dogri Tall – II Coal Block</div>
+        <div class="project-pill">Rohne Coal Block</div>
+        <div class="project-pill">Mandla North Coal Block</div>
+        <div class="project-pill">SH-78 Bihta to Samera</div>
+        <div class="project-pill">CETP at Adityapur</div>
+        <div class="project-pill">HWMF at Adityapur</div>
+        <div class="project-pill">Bokaro Steel Mine</div>
+        <div class="project-pill">Mall of Ranchi</div>
+        <div class="project-pill">Amelia (N) Coal Mine</div>
+        <div class="project-pill">Electronic Manufacturing Cluster</div>
+        <div class="project-pill">Shrachi Greens</div>
+        <div class="project-pill">PMAY Adityapur</div>
+        <div class="project-pill">Mahugain Graphite Project</div>
+        <!-- duplicate for seamless loop -->
+        <div class="project-pill">Sugia Open Cast Mine</div>
+        <div class="project-pill">Benti-Bagda Lime Stone</div>
+        <div class="project-pill">Dogri Tall – II Coal Block</div>
+        <div class="project-pill">Rohne Coal Block</div>
+        <div class="project-pill">Mandla North Coal Block</div>
+        <div class="project-pill">SH-78 Bihta to Samera</div>
+        <div class="project-pill">CETP at Adityapur</div>
+        <div class="project-pill">HWMF at Adityapur</div>
+        <div class="project-pill">Bokaro Steel Mine</div>
+        <div class="project-pill">Mall of Ranchi</div>
+        <div class="project-pill">Amelia (N) Coal Mine</div>
+        <div class="project-pill">Electronic Manufacturing Cluster</div>
+        <div class="project-pill">Shrachi Greens</div>
+        <div class="project-pill">PMAY Adityapur</div>
+        <div class="project-pill">Mahugain Graphite Project</div>
+      </div>
+    </div>
+    <div class="projects-marquee-wrap fade-up" style="margin-top:1rem;">
+      <div class="projects-marquee" style="animation-direction:reverse;animation-duration:35s;">
+        <div class="project-pill">LHP Ranchi – 1008 DU for EWS</div>
+        <div class="project-pill">Nand Vatika Greens</div>
+        <div class="project-pill">Bhagwati Heritage</div>
+        <div class="project-pill">Utopians Heights</div>
+        <div class="project-pill">Vasundhara Elegance</div>
+        <div class="project-pill">Integrated MSW Facility Begunadih</div>
+        <div class="project-pill">Panache 99 Ranchi</div>
+        <div class="project-pill">HG Study Jamadoba Colliery</div>
+        <div class="project-pill">HG Study Digwadih Colliery</div>
+        <div class="project-pill">Rajhara North Coal Block</div>
+        <div class="project-pill">SD Singh Heights</div>
+        <div class="project-pill">Secretariate Project</div>
+        <div class="project-pill">Convention Centre</div>
+        <div class="project-pill">Hisri (OLD)</div>
+        <div class="project-pill">Pranami Crest</div>
+        <div class="project-pill">LHP Ranchi – 1008 DU for EWS</div>
+        <div class="project-pill">Nand Vatika Greens</div>
+        <div class="project-pill">Bhagwati Heritage</div>
+        <div class="project-pill">Utopians Heights</div>
+        <div class="project-pill">Vasundhara Elegance</div>
+        <div class="project-pill">Integrated MSW Facility Begunadih</div>
+        <div class="project-pill">Panache 99 Ranchi</div>
+        <div class="project-pill">HG Study Jamadoba Colliery</div>
+        <div class="project-pill">HG Study Digwadih Colliery</div>
+        <div class="project-pill">Rajhara North Coal Block</div>
+        <div class="project-pill">SD Singh Heights</div>
+        <div class="project-pill">Secretariate Project</div>
+        <div class="project-pill">Convention Centre</div>
+        <div class="project-pill">Hisri (OLD)</div>
+        <div class="project-pill">Pranami Crest</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLIENTS -->
+<section id="clients">
+  <div class="section-tag fade-up">Trusted By</div>
+  <h2 class="section-title fade-up">Esteemed Clients</h2>
+  <div class="clients-intro-text fade-up">
+    "We are honored to have been hired by a host of esteemed clients reposing their confidence in our capability."
+  </div>
+  <div class="clients-grid">
+    <div class="client-item fade-up">Tata Steel Limited</div>
+    <div class="client-item fade-up">JUSCO</div>
+    <div class="client-item fade-up">JSMDC Ltd.</div>
+    <div class="client-item fade-up">MPSMDC</div>
+    <div class="client-item fade-up">JINFRA</div>
+    <div class="client-item fade-up">Bihar State Road Development Corp.</div>
+    <div class="client-item fade-up">Jaypee Group</div>
+    <div class="client-item fade-up">Jaiprakash Associates</div>
+    <div class="client-item fade-up">Jaiprakash Power Venture</div>
+    <div class="client-item fade-up">JSW Steel Limited</div>
+    <div class="client-item fade-up">South West Mining (JSW)</div>
+    <div class="client-item fade-up">Abhijeet Group</div>
+    <div class="client-item fade-up">L & T</div>
+    <div class="client-item fade-up">S & T Mining (Tata Steel & SAIL JV)</div>
+    <div class="client-item fade-up">Tasra Mining & Energy</div>
+    <div class="client-item fade-up">Orissa Power Generation Corp.</div>
+    <div class="client-item fade-up">Bhushan Power</div>
+    <div class="client-item fade-up">JUIDCO / JIADA</div>
+    <div class="client-item fade-up">Hindalco</div>
+    <div class="client-item fade-up">Rungta Mines Ltd.</div>
+    <div class="client-item fade-up">Airport Authority of India</div>
+    <div class="client-item fade-up">Tata Steel Long Products</div>
+    <div class="client-item fade-up">Tata Growth Shop</div>
+    <div class="client-item fade-up">Shriram Power & Steel</div>
+    <div class="client-item fade-up">Madhucon Projects</div>
+    <div class="client-item fade-up">Shrachi Greens Pvt. Ltd.</div>
+    <div class="client-item fade-up">Vibgyor Estates</div>
+    <div class="client-item fade-up">Fairmine Resources Ltd.</div>
+    <div class="client-item fade-up">Shekhar Buildcon</div>
+    <div class="client-item fade-up">Vasundhra Homes</div>
+    <div class="client-item fade-up">C P Kukreja Architect</div>
+    <div class="client-item fade-up">Pranami Builders</div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<div id="partners">
+  <div class="partners-inner">
+    <div class="section-tag fade-up">Collaborations</div>
+    <h2 class="section-title fade-up">Partner Organizations</h2>
+    <p class="fade-up" style="color:var(--mid);margin-top:0.8rem;max-width:700px;line-height:1.7;">We have entered into MoUs with proven organizations having expert manpower and infrastructure, enabling multidisciplinary excellence across all assignments.</p>
+    <div class="partners-grid">
+      <div class="partner-card fade-up">
+        <h3>🔬 NABL Accredited Laboratories</h3>
+        <ul>
+          <li>Yugantar Bharati Analytical & Environmental Engineering Lab</li>
+          <li>Suntech Tech Laboratory Pvt. Ltd.</li>
+          <li>Scientific Research Laboratory</li>
+          <li>Advance Environmental Testing & Research Lab</li>
+          <li>Sabz Care Environmental Consultancy</li>
+        </ul>
+      </div>
+      <div class="partner-card fade-up">
+        <h3>⛏️ Mining & Geology</h3>
+        <ul>
+          <li>Geosumukh Inframines Pvt. Ltd. (Mining Plans, Geological Reports, Drilling)</li>
+        </ul>
+        <h3 style="margin-top:1.5rem;">🌊 Hydrology & HG Studies</h3>
+        <ul>
+          <li>Dr. Nallathambi Varadaraj (Hydrogeological)</li>
+          <li>SIGMA Resource Development Consultants (Hydrological)</li>
+        </ul>
+      </div>
+      <div class="partner-card fade-up">
+        <h3>👥 Registered Qualified Persons</h3>
+        <ul>
+          <li>Mr. P. K. Sen</li>
+          <li>Mr. Jahnabi Prasad Bhattacharya</li>
+          <li>Mr. Surendra Sai</li>
+          <li>Mr. Kartik Sinha</li>
+        </ul>
+        <h3 style="margin-top:1.5rem;">🤝 Social Impact</h3>
+        <ul>
+          <li>CRADLE – SIA & R&R Action Plans</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT DETAIL (Team) -->
+<section id="about-detail">
+  <div class="section-tag fade-up">Leadership</div>
+  <h2 class="section-title fade-up">Our Human Resource</h2>
+  <p class="fade-up" style="color:var(--mid);margin:0.8rem 0 2rem;line-height:1.7;max-width:650px;">Led by experienced professionals with IFS and IAS advisory, our team of Functional Area Experts and Technical staff deliver excellence across all mandates.</p>
+  <div class="advisor-cards fade-up">
+    <div class="advisor-card">
+      <div class="role">Mentor & Advisor</div>
+      <div class="name">Sri Sanjay Kumar Sinha, IFS (Retd.)</div>
+    </div>
+    <div class="advisor-card">
+      <div class="role">Chief Advisor</div>
+      <div class="name">Sri Anjani Kumar, IAS (Retd.)</div>
+    </div>
+  </div>
+  <div class="team-table-wrap fade-up">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Functional Area Expertise</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Shishir Kumar</strong></td><td>Meteorology, Air Quality, Modelling & Prediction (AQ) · Water Pollution Monitoring (WP) · Noise & Vibration (NV) · Solid & Hazardous Waste (SHW)</td></tr>
+        <tr><td><strong>Shyam Bihari Singh</strong></td><td>Risks & Hazard Management (RH)</td></tr>
+        <tr><td><strong>Dr. Niraj Kumar Singh</strong></td><td>Water Pollution Monitoring, Prevention & Control (WP) · Air Pollution (AP)</td></tr>
+        <tr><td><strong>Sangeet Srivastava</strong></td><td>Ecology & Biodiversity (EB)</td></tr>
+        <tr><td><strong>Pradip Kumar Sen</strong></td><td>Geology (GEO)</td></tr>
+        <tr><td><strong>Prabhat Kumar Tyagi</strong></td><td>Soil Conservation (SC)</td></tr>
+        <tr><td><strong>Venkateswarlu Rachla</strong></td><td>Land Use (LU)</td></tr>
+        <tr><td><strong>Lakshman Prasad Singh</strong></td><td>Socio-Economic (SE)</td></tr>
+        <tr><td colspan="2" style="background:var(--emerald);color:white;font-weight:500;font-size:0.82rem;letter-spacing:0.05em;">TECHNICAL EXPERTS</td></tr>
+        <tr><td><strong>Ankit Kumar</strong></td><td>Management Representative cum Senior Executive</td></tr>
+        <tr><td><strong>Suman Das</strong></td><td>Senior Project Coordinator (West Bengal)</td></tr>
+        <tr><td><strong>Birendra Kumar</strong></td><td>Geologist</td></tr>
+        <tr><td><strong>Rakesh Kumar Jha</strong></td><td>Marketing cum Liaison Executive</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="section-tag">Reach Out</div>
+      <h2 class="section-title">Get In Touch<br>With Us</h2>
+      <div class="contact-info">
+        <div class="contact-block">
+          <h4>Head Office</h4>
+          <p>Kshitij Kashyap Vihar, Opp. Ashok Nagar Road No. 3,<br>Ranchi – 834002 (Jharkhand)</p>
+        </div>
+        <div class="contact-block">
+          <h4>Regional Office</h4>
+          <p>6th Floor, Skyline, Near Kadru Bridge,<br>Kadru – 834 002, Ranchi (Jharkhand)</p>
+        </div>
+        <div class="contact-block">
+          <h4>Email</h4>
+          <p><a href="mailto:info@crystalconsultants.org">info@crystalconsultants.org</a></p>
+        </div>
+        <div class="contact-people">
+          <div class="person-card">
+            <div class="pname">Shishir Kumar</div>
+            <div class="prole">CEO, EC & FAE</div>
+            <div class="pphone">📞 9661806121</div>
+          </div>
+          <div class="person-card">
+            <div class="pname">Ankit Kumar</div>
+            <div class="prole">Senior Executive cum Business Development</div>
+            <div class="pphone">📞 9523489052</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-side">
+      <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:2rem;">
+        <h3 style="color:white;font-family:'Cormorant Garamond',serif;font-size:1.5rem;margin-bottom:1.5rem;">Send a Message</h3>
+        <!-- <div class="form-row">
+          <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Mobile Number</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+          <div class="form-group"><label>Company</label><input type="text" placeholder="Your company"></div>
+        </div>
+        <div class="form-group"><label>Subject</label><input type="text" placeholder="How can we help?"></div>
+        <div class="form-group"><label>Message (Optional)</label><textarea placeholder="Tell us more about your project..."></textarea></div>
+        <button class="form-submit">Send Message →</button> -->
+        <form id="contactForm">
+  <div id="formMessage" style="margin-bottom:1rem;font-size:0.9rem;"></div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" name="name" placeholder="Your name" required>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" name="email" placeholder="your@email.com" required>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>Mobile Number</label>
+      <input type="tel" placeholder="+91 XXXXX XXXXX" name="phone">
+    </div>
+    <div class="form-group">
+      <label>Company</label>
+      <input type="text" name="company"  placeholder="Your company">
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>Subject</label>
+    <input type="text" name="subject" placeholder="How can we help?">
+  </div>
+
+  <div class="form-group">
+    <label>Message</label>
+    <textarea name="message" placeholder="Tell us more about your project..."></textarea>
+  </div>
+
+  <input type="hidden" name="recaptcha_token" id="recaptchaToken">
+
+  <button type="submit" class="form-submit">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2026 Crystal Consultants. All rights reserved.</div>
+  <div style="color:rgba(255,255,255,0.5);">Skyline, Kadru Bridge, Ranchi · <a href="mailto:info@crystalconsultants.org">info@crystalconsultants.org</a></div>
+  <div class="social-links">
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-twitter"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile nav
+  //function openMobileNav() { document.getElementById('mobileNav').classList.add('open'); }
+ // function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+ function openMobileNav() { 
+  document.getElementById('mobileNav').classList.add('open'); 
+  document.querySelector('.hamburger').style.display = 'none';
+  document.body.style.overflow = 'hidden'; // prevent scroll
+}
+
+function closeMobileNav() { 
+  document.getElementById('mobileNav').classList.remove('open'); 
+  document.querySelector('.hamburger').style.display = 'flex';
+  document.body.style.overflow = '';
+}
+
+  // Hero animations
+  setTimeout(() => {
+    document.getElementById('heroBadge').style.cssText = 'opacity:1;transition:opacity 0.8s ease';
+    setTimeout(() => {
+      document.getElementById('heroTitle').style.cssText = 'opacity:1;transition:all 0.9s ease';
+      setTimeout(() => {
+        document.getElementById('heroSub').style.cssText = 'opacity:1;transition:all 0.8s ease';
+        setTimeout(() => {
+          document.getElementById('heroCtas').style.cssText = 'opacity:1;transition:all 0.8s ease';
+          document.getElementById('heroStats').style.cssText = 'opacity:1;transition:all 0.9s ease';
+        }, 200);
+      }, 200);
+    }, 200);
+  }, 300);
+
+  // Scroll fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 0.08 + 's';
+    observer.observe(el);
+  });
+
+  // Counter animation
+  function animateCount(el, target, suffix='') {
+    let count = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      count = Math.min(count + step, target);
+      el.textContent = Math.round(count) + suffix;
+      if (count >= target) clearInterval(timer);
+    }, 25);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll('.stat-number').forEach(el => {
+          const text = el.textContent;
+          const num = parseInt(text);
+          const suffix = text.replace(num, '');
+          animateCount(el, num, suffix);
+        });
+        statsObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+  
+  const heroStats = document.getElementById('heroStats');
+  if (heroStats) statsObserver.observe(heroStats);
+
+  // Form submit
+  const form = document.getElementById('contactForm');
+const formMessage = document.getElementById('formMessage');
+const submitBtn = form.querySelector('button');
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Sending...";
+
+  grecaptcha.ready(function() {
+    grecaptcha.execute('6LevwXQsAAAAALYe-WMKVp6evUmuEg_LowkKO2G5', {action: 'submit'})
+    .then(function(token) {
+
+      document.getElementById('recaptchaToken').value = token;
+
+      const formData = new FormData(form);
+
+      fetch('send-mail.php', {
+        method: 'POST',
+        body: formData
+      })
+      .then(res => res.json())
+      .then(data => {
+
+        if (data.status === "success") {
+          formMessage.innerHTML = "✔ Message sent successfully!";
+          formMessage.style.color = "#4CAF50";
+          form.reset();
+        } else {
+          formMessage.innerHTML = "❌ Submission failed.";
+          formMessage.style.color = "#ff4d4d";
+        }
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Message →";
+      })
+      .catch(() => {
+        formMessage.innerHTML = "❌ Server error.";
+        formMessage.style.color = "#ff4d4d";
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Message →";
+      });
+
+    });
+  });
+});
+</script>
+</body>
+</html>
